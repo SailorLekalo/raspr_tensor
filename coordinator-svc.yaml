@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: dummy-jobset-cpu-coordinator-0
+  namespace: default
+spec:
+  clusterIP: None              # headless
+  publishNotReadyAddresses: true   # опционально: чтобы имя резолвилось до Ready
+  ports:
+    - name: master
+      port: 29500
+      protocol: TCP
+  selector:
+    jobset.sigs.k8s.io/jobset-name: dummy-jobset-cpu
+    jobset.sigs.k8s.io/replicatedjob-name: coordinator
